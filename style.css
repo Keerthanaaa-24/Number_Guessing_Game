@@ -1,0 +1,644 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cyan: #00e5ff;
+    --purple: #9b5cff;
+    --dark: #080d1c;
+    --card: rgba(20, 29, 55, 0.85);
+    --white: #ffffff;
+    --muted: #aab5d0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Outfit', sans-serif;
+    color: var(--white);
+    background: linear-gradient(135deg, #080d1c, #111b35, #17112d);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================
+   BACKGROUND EFFECTS
+========================= */
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    width: 350px;
+    height: 350px;
+    background: #5b38ff;
+    top: -120px;
+    left: -100px;
+}
+
+.glow-two {
+    width: 300px;
+    height: 300px;
+    background: #00cfff;
+    right: -100px;
+    bottom: 5%;
+    animation-delay: 2s;
+}
+
+.glow-three {
+    width: 200px;
+    height: 200px;
+    background: #a02dff;
+    left: 35%;
+    bottom: -100px;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(40px, 30px);
+    }
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    width: 100%;
+    max-width: 1100px;
+    padding: 28px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    font-size: 29px;
+}
+
+.logo-highlight {
+    color: var(--cyan);
+}
+
+.online-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #b6c5e6;
+    padding: 10px 17px;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 30px;
+    background: rgba(0, 229, 255, 0.06);
+}
+
+.status-dot {
+    height: 8px;
+    width: 8px;
+    background: #3cffaa;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #3cffaa;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.main-container {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 18px 45px;
+}
+
+/* =========================
+   GAME CARD
+========================= */
+
+.game-card {
+    width: 100%;
+    max-width: 530px;
+    padding: 42px 45px 35px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 25px;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,0.4),
+        0 0 35px rgba(0, 229, 255, 0.05);
+
+    backdrop-filter: blur(20px);
+    animation: cardAppear 0.8s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-decoration {
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cyan),
+        var(--purple),
+        transparent
+    );
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.top-label {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+
+.top-label span {
+    color: var(--purple);
+    padding: 0 5px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 13px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #00e5ff, #a66bff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   INFORMATION BOXES
+========================= */
+
+.info-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-bottom: 32px;
+}
+
+.info-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 17px 10px;
+
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 14px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.info-box:hover {
+    border-color: rgba(0,229,255,0.4);
+    transform: translateY(-3px);
+}
+
+.info-icon {
+    font-size: 24px;
+}
+
+.info-label {
+    display: block;
+    color: #8e9bb9;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.info-box strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* =========================
+   INPUT SECTION
+========================= */
+
+.game-section {
+    text-align: left;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.section-heading label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.section-heading span {
+    font-size: 11px;
+    color: var(--cyan);
+}
+
+.input-wrapper {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    height: 70px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 13px;
+
+    color: white;
+    font-family: inherit;
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #77849f;
+    opacity: 0.7;
+}
+
+input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0,229,255,0.15);
+}
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    appearance: textfield;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.guess-button {
+    width: 100%;
+    height: 57px;
+    border-radius: 12px;
+
+    background: linear-gradient(100deg, #00cfe8, #6754ff);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    box-shadow: 0 8px 25px rgba(0,207,232,0.15);
+    transition: 0.3s;
+}
+
+.guess-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,207,232,0.3);
+}
+
+.guess-button:active {
+    transform: scale(0.98);
+}
+
+.guess-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-arrow {
+    font-size: 20px;
+}
+
+/* =========================
+   FEEDBACK MESSAGE
+========================= */
+
+.feedback {
+    min-height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    margin: 18px 0;
+    padding: 12px;
+
+    border-radius: 11px;
+    background: rgba(255,255,255,0.045);
+
+    color: #ffd66b;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.5;
+
+    transition: 0.3s;
+}
+
+.feedback.success {
+    color: #4dffb2;
+    background: rgba(77,255,178,0.08);
+}
+
+.feedback.error {
+    color: #ff6b91;
+    background: rgba(255,107,145,0.08);
+}
+
+.feedback-icon {
+    font-size: 18px;
+}
+
+/* =========================
+   ATTEMPTS
+========================= */
+
+.attempt-section {
+    margin-top: 22px;
+    text-align: left;
+}
+
+.attempt-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.attempt-heading span {
+    color: #aab5d0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.attempt-heading strong {
+    color: var(--cyan);
+    font-size: 14px;
+}
+
+.attempt-dots {
+    display: flex;
+    gap: 9px;
+}
+
+.dot {
+    flex: 1;
+    height: 7px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.12);
+    transition: 0.3s;
+}
+
+.dot.active {
+    background: linear-gradient(90deg, #00e5ff, #8b5cff);
+    box-shadow: 0 0 10px rgba(0,229,255,0.3);
+}
+
+/* =========================
+   RESTART BUTTON
+========================= */
+
+.restart-button {
+    width: 100%;
+    height: 49px;
+    margin-top: 28px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 11px;
+
+    color: #d5dcef;
+    background: rgba(255,255,255,0.06);
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.restart-button span {
+    font-size: 19px;
+    margin-right: 8px;
+}
+
+.restart-button:hover {
+    background: rgba(155,92,255,0.18);
+    border-color: var(--purple);
+    color: white;
+}
+
+/* =========================
+   BOTTOM TEXT
+========================= */
+
+.bottom-text {
+    color: #8492b1;
+    font-size: 12px;
+    margin-top: 27px;
+}
+
+.bottom-text::first-letter {
+    color: var(--cyan);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 20px;
+    text-align: center;
+    color: #75819d;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: #ff5c92;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 22px 18px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .online-status {
+        font-size: 9px;
+        padding: 9px 11px;
+    }
+
+    .main-container {
+        padding: 15px 15px 30px;
+    }
+
+    .game-card {
+        padding: 35px 23px 28px;
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 31px;
+    }
+
+    .top-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .info-container {
+        gap: 8px;
+    }
+
+    .info-box {
+        gap: 7px;
+        padding: 14px 7px;
+    }
+
+    .info-icon {
+        font-size: 20px;
+    }
+
+    .info-box strong {
+        font-size: 13px;
+    }
+
+    .info-label {
+        font-size: 8px;
+    }
+
+    .attempt-dots {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .game-card {
+        padding: 30px 16px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+}

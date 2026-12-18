@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GuessIt | Number Challenge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="background-effects">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">🎯</span>
+            <span>GUESS<span class="logo-highlight">IT</span></span>
+        </div>
+
+        <div class="online-status">
+            <span class="status-dot"></span>
+            GAME ONLINE
+        </div>
+
+    </header>
+
+    <!-- Main Game -->
+    <main class="main-container">
+
+        <section class="game-card">
+
+            <div class="card-decoration"></div>
+
+            <div class="top-label">
+                <span>✦</span>
+                THE NUMBER CHALLENGE
+                <span>✦</span>
+            </div>
+
+            <h1>
+                Can You <span>Guess It?</span>
+            </h1>
+
+            <p class="subtitle">
+                Think smart. Trust your instincts.
+                Find the secret number!
+            </p>
+
+            <!-- Game Information -->
+            <div class="info-container">
+
+                <div class="info-box">
+                    <div class="info-icon">🔢</div>
+
+                    <div>
+                        <span class="info-label">NUMBER RANGE</span>
+                        <strong>1 - 100</strong>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-icon">❤️</div>
+
+                    <div>
+                        <span class="info-label">YOUR CHANCES</span>
+                        <strong>7 Attempts</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Input Section -->
+            <div class="game-section">
+
+                <div class="section-heading">
+                    <label for="guessInput">MAKE YOUR GUESS</label>
+                    <span>01 — 100</span>
+                </div>
+
+                <div class="input-wrapper">
+                    <input
+                        type="number"
+                        id="guessInput"
+                        placeholder="?"
+                        min="1"
+                        max="100"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <button class="guess-button" id="guessButton">
+                    <span>SUBMIT GUESS</span>
+                    <span class="button-arrow">➜</span>
+                </button>
+
+                <!-- Feedback -->
+                <div class="feedback" id="message" aria-live="polite">
+                    <span class="feedback-icon">💡</span>
+                    <span>Ready to play? Enter your first guess!</span>
+                </div>
+
+            </div>
+
+            <!-- Attempts -->
+            <div class="attempt-section">
+
+                <div class="attempt-heading">
+                    <span>REMAINING ATTEMPTS</span>
+                    <strong id="attemptCount">7 / 7</strong>
+                </div>
+
+                <div class="attempt-dots" id="attemptDots">
+
+                    <span class="dot active"></span>
+                    <span class="dot active"></span>
+                    <span class="dot active"></span>
+                    <span class="dot active"></span>
+                    <span class="dot active"></span>
+                    <span class="dot active"></span>
+                    <span class="dot active"></span>
+
+                </div>
+
+            </div>
+
+            <!-- Restart -->
+            <button class="restart-button" id="restartButton">
+                <span>↻</span> PLAY AGAIN
+            </button>
+
+            <p class="bottom-text">
+                ✦ Every guess brings you closer! ✦
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        MADE FOR THE LOVE OF GAMING <span>♥</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
